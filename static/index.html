@@ -5,6 +5,17 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>MCP Client Interface</title>
     <style>
+        :root {
+            --primary: #F6B9A3;
+            --primary-fg: #ffffff;
+            --accent: #F3B4BC;
+            --surface: #ffffff;
+            --surface-alt: #FFF9F5;
+            --text: #564845;
+            --muted: #7A6E6B;
+            --border: #EDE7E3;
+        }
+
         * {
             margin: 0;
             padding: 0;
@@ -13,7 +24,7 @@
 
         body {
             font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            background: linear-gradient(135deg, #FFE5E5 0%, #FFC2D1 100%);
+            background: var(--surface-alt);
             min-height: 100vh;
             display: flex;
             justify-content: center;
@@ -22,34 +33,34 @@
         }
 
         .container {
-            background: white;
+            background: var(--surface);
             border-radius: 20px;
-            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            box-shadow: 0 20px 60px rgba(0,0,0,0.1);
             max-width: 800px;
             width: 100%;
             padding: 40px;
         }
 
         h1 {
-            color: #F472B6;
+            color: var(--primary);
             margin-bottom: 10px;
             font-size: 2.5em;
         }
 
         .subtitle {
-            color: #666;
+            color: var(--muted);
             margin-bottom: 30px;
             font-size: 1.1em;
         }
 
         .chat-container {
-            background: #f8f9fa;
+            background: var(--surface-alt);
             border-radius: 10px;
             padding: 20px;
             height: 400px;
             overflow-y: auto;
             margin-bottom: 20px;
-            border: 2px solid #e9ecef;
+            border: 2px solid var(--border);
         }
 
         .message {
@@ -61,24 +72,25 @@
         }
 
         .user-message {
-            background: #F472B6;
-            color: white;
+            background: var(--primary);
+            color: var(--primary-fg);
             margin-left: auto;
             text-align: right;
         }
 
         .assistant-message {
-            background: white;
-            color: #333;
-            border: 1px solid #dee2e6;
+            background: var(--surface);
+            color: var(--text);
+            border: 1px solid var(--border);
         }
 
         .system-message {
-            background: #fff3cd;
-            color: #856404;
+            background: var(--surface-alt);
+            color: var(--muted);
             text-align: center;
             max-width: 100%;
             font-size: 0.9em;
+            border: 1px solid var(--border);
         }
 
         .input-container {
@@ -89,35 +101,48 @@
         #queryInput {
             flex: 1;
             padding: 15px;
-            border: 2px solid #e9ecef;
+            border: 2px solid var(--border);
             border-radius: 10px;
             font-size: 1em;
-            transition: border-color 0.3s;
+            transition: all 0.3s;
+            background: var(--surface);
+            color: var(--text);
         }
 
         #queryInput:focus {
-            outline: none;
-            border-color: #F472B6;
+            outline: 2px solid rgba(246, 185, 163, 0.4);
+            outline-offset: 2px;
+            border-color: var(--primary);
         }
 
         button {
             padding: 15px 30px;
-            background: #F472B6;
-            color: white;
+            background: var(--primary);
+            color: var(--primary-fg);
             border: none;
             border-radius: 10px;
             font-size: 1em;
             cursor: pointer;
-            transition: background 0.3s;
+            transition: all 0.3s;
             font-weight: 600;
         }
 
         button:hover {
-            background: #EC4899;
+            background: color-mix(in srgb, var(--primary) 92%, black);
+        }
+
+        button:active {
+            background: color-mix(in srgb, var(--primary) 84%, black);
+        }
+
+        button:focus {
+            outline: 2px solid rgba(246, 185, 163, 0.4);
+            outline-offset: 2px;
         }
 
         button:disabled {
-            background: #ccc;
+            background: var(--border);
+            color: var(--muted);
             cursor: not-allowed;
         }
 
@@ -125,8 +150,8 @@
             display: inline-block;
             width: 20px;
             height: 20px;
-            border: 3px solid #f3f3f3;
-            border-top: 3px solid #F472B6;
+            border: 3px solid var(--border);
+            border-top: 3px solid var(--primary);
             border-radius: 50%;
             animation: spin 1s linear infinite;
             vertical-align: middle;
@@ -141,13 +166,13 @@
         .examples {
             margin-top: 20px;
             padding: 15px;
-            background: #f8f9fa;
+            background: var(--surface-alt);
             border-radius: 10px;
-            border: 1px solid #e9ecef;
+            border: 1px solid var(--border);
         }
 
         .examples h3 {
-            color: #F472B6;
+            color: var(--accent);
             margin-bottom: 10px;
             font-size: 1em;
         }
@@ -156,17 +181,24 @@
             display: inline-block;
             margin: 5px;
             padding: 8px 15px;
-            background: white;
-            border: 1px solid #F472B6;
+            background: var(--surface);
+            border: 1px solid var(--border);
             border-radius: 20px;
             cursor: pointer;
             font-size: 0.9em;
             transition: all 0.3s;
+            color: var(--text);
         }
 
         .example-query:hover {
-            background: #F472B6;
-            color: white;
+            background: var(--primary);
+            color: var(--primary-fg);
+            border-color: var(--primary);
+        }
+
+        .example-query:focus {
+            outline: 2px solid rgba(246, 185, 163, 0.4);
+            outline-offset: 2px;
         }
 
         .status {
@@ -178,13 +210,15 @@
         }
 
         .status.healthy {
-            background: #d4edda;
-            color: #155724;
+            background: color-mix(in srgb, var(--primary) 15%, var(--surface));
+            color: var(--text);
+            border: 1px solid var(--border);
         }
 
         .status.unhealthy {
-            background: #f8d7da;
-            color: #721c24;
+            background: var(--surface-alt);
+            color: var(--muted);
+            border: 1px solid var(--border);
         }
     </style>
 </head>
