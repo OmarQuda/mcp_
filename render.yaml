@@ -1,0 +1,26 @@
+services:
+  - type: web
+    name: mcp-client-service
+    env: python
+    buildCommand: pip install -r requirements.txt
+    startCommand: python app.py
+    envVars:
+      - key: PORT
+        value: 10000
+      - key: PYTHON_VERSION
+        value: 3.13.0
+      - key: GROQ_API_KEY
+        sync: false
+      - key: GROQ_MODEL
+        value: llama-3.3-70b-versatile
+      - key: MAX_TURNS
+        value: 10
+      - key: GENERAL_BASE_URL
+        sync: false
+      - key: STRATEGIC_BASE_URL
+        sync: false
+      - key: API_USERNAME
+        sync: false
+      - key: API_PASSWORD
+        sync: false
+
