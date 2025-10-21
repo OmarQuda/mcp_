@@ -1,0 +1,725 @@
+{
+  "swotItems": [
+    {
+      "category": 1,
+      "categoryName": "Strength",
+      "items": [
+        {
+          "id": 19,
+          "code": "S1",
+          "category": 1,
+          "text": "الإدارة العامة عنصر مجتمعي أساسي تتبنى وتشارك بنشاط في الفعاليات المجتمعية"
+        },
+        {
+          "id": 20,
+          "code": "S2",
+          "category": 1,
+          "text": " رؤية مشتركة وواضحة حددتها القيادة العليا"
+        },
+        {
+          "id": 21,
+          "code": "S3",
+          "category": 1,
+          "text": "رسالة عليا ومنظومة قيم مشتركة حديثة حددتها القيادة العليا"
+        }
+      ]
+    },
+    {
+      "category": 2,
+      "categoryName": "Weakness",
+      "items": [
+        {
+          "id": 22,
+          "code": "W1",
+          "category": 2,
+          "text": "نظام قياس وقت تنفيذ العملية وقياس رحلة المتعامل"
+        },
+        {
+          "id": 23,
+          "code": "W2",
+          "category": 2,
+          "text": "بعض الإجراءات مع الإدارات  المشتركة بحاجة إلى تبسيط (التكامل الداخلي)"
+        },
+        {
+          "id": 24,
+          "code": "W3",
+          "category": 2,
+          "text": "عدم تنوع  في قنوات تقديم الخدمة "
+        }
+      ]
+    },
+    {
+      "category": 3,
+      "categoryName": "Opportunity",
+      "items": [
+        {
+          "id": 26,
+          "code": "O1",
+          "category": 3,
+          "text": "منصة الاثراء للتعلم الذكي"
+        }
+      ]
+    },
+    {
+      "category": 4,
+      "categoryName": "Threat",
+      "items": [
+        {
+          "id": 25,
+          "code": "T1",
+          "category": 4,
+          "text": "نقص في الخبراء المعتمدين"
+        }
+      ]
+    }
+  ],
+  "pestleItems": [
+    {
+      "category": 1,
+      "categoryName": "Political",
+      "items": [
+        {
+          "id": 21,
+          "code": "P1",
+          "category": 1,
+          "text": "Government Orientation Toward Implementing Sustainability Concepts"
+        }
+      ]
+    },
+    {
+      "category": 2,
+      "categoryName": "Economic",
+      "items": [
+        {
+          "id": 23,
+          "code": "E1",
+          "category": 2,
+          "text": "Economic Instability Leading to Increased Rates of Company Violations"
+        }
+      ]
+    },
+    {
+      "category": 3,
+      "categoryName": "Social",
+      "items": [
+        {
+          "id": 20,
+          "code": "PS1",
+          "category": 3,
+          "text": "aving Strong Relationships with a Wide Network of Local Partners"
+        }
+      ]
+    },
+    {
+      "category": 4,
+      "categoryName": "Technological",
+      "items": [
+        {
+          "id": 24,
+          "code": "PT1",
+          "category": 4,
+          "text": "security Breaches Related to Information Technology"
+        }
+      ]
+    },
+    {
+      "category": 5,
+      "categoryName": "Legal",
+      "items": [
+        {
+          "id": 22,
+          "code": "PL1",
+          "category": 5,
+          "text": "International Agreements on Visa Exemptions for Certain Countries"
+        }
+      ]
+    },
+    {
+      "category": 6,
+      "categoryName": "Environmental",
+      "items": [
+        {
+          "id": 25,
+          "code": "PE1",
+          "category": 6,
+          "text": "Global Pandemics"
+        }
+      ]
+    }
+  ],
+  "stakeholders": [
+    {
+      "id": 55,
+      "name": "Customers",
+      "needs": [
+        {
+          "needId": 16,
+          "needText": "Personal Care and Attention"
+        },
+        {
+          "needId": 17,
+          "needText": "Ease of Interaction and Speed of Response"
+        },
+        {
+          "needId": 18,
+          "needText": "Adequacy of Service Delivery Facilities"
+        },
+        {
+          "needId": 19,
+          "needText": "Communication and Feedback"
+        },
+        {
+          "needId": 20,
+          "needText": "Fulfillment of Promises and Commitments"
+        },
+        {
+          "needId": 21,
+          "needText": "Confidentiality and Privacy Considerations"
+        },
+        {
+          "needId": 22,
+          "needText": "Extended Service Hours"
+        },
+        {
+          "needId": 23,
+          "needText": "Smart and Innovative Services"
+        },
+        {
+          "needId": 24,
+          "needText": "Ease of Access to Services"
+        },
+        {
+          "needId": 25,
+          "needText": "Distribution of Service Centers"
+        },
+        {
+          "needId": 26,
+          "needText": "Simplification of Procedures"
+        },
+        {
+          "needId": 27,
+          "needText": "Pre-awareness of Customer Requirements"
+        },
+        {
+          "needId": 29,
+          "needText": "Listening to the Customers Voice and Suggestions"
+        }
+      ]
+    },
+    {
+      "id": 56,
+      "name": "Community",
+      "needs": [
+        {
+          "needId": 30,
+          "needText": "Providing Employment Opportunities for Citizens"
+        },
+        {
+          "needId": 31,
+          "needText": "Respecting Local Culture and Traditions"
+        },
+        {
+          "needId": 32,
+          "needText": "Respecting Laws and Regulations"
+        },
+        {
+          "needId": 33,
+          "needText": "Reputation"
+        },
+        {
+          "needId": 34,
+          "needText": "Protecting Heritage and the Environment"
+        },
+        {
+          "needId": 35,
+          "needText": "Adopting Community Initiatives"
+        },
+        {
+          "needId": 36,
+          "needText": "Promoting National Identity"
+        },
+        {
+          "needId": 37,
+          "needText": "Enhancing Community Security"
+        }
+      ]
+    },
+    {
+      "id": 57,
+      "name": "Investors",
+      "needs": [
+        {
+          "needId": 38,
+          "needText": "Good Reputation"
+        },
+        {
+          "needId": 39,
+          "needText": "Governance and Transparency"
+        }
+      ]
+    },
+    {
+      "id": 58,
+      "name": "Partners",
+      "needs": [
+        {
+          "needId": 40,
+          "needText": "Balanced, Mutually Beneficial Relationships"
+        }
+      ]
+    },
+    {
+      "id": 59,
+      "name": "Suppliers",
+      "needs": [
+        {
+          "needId": 41,
+          "needText": "Transparency and Clarity of Work Scope"
+        }
+      ]
+    },
+    {
+      "id": 60,
+      "name": "Policymakers",
+      "needs": [
+        {
+          "needId": 42,
+          "needText": "Compliance with Laws and Regulations"
+        }
+      ]
+    },
+    {
+      "id": 61,
+      "name": "Employees",
+      "needs": [
+        {
+          "needId": 43,
+          "needText": "Job Security"
+        }
+      ]
+    }
+  ],
+  "identity": {
+    "about": "AboutInstituteThe General Directorate of Residency and Foreigners Affairs  Dubai (GDRFAD) is one of the departments under the Ministry of Interior of the United Arab Emirates. It is considered one of the leading government entities in providing residenEN",
+    "vision": "To make the United Arab Emirates a socially secure nation and the preferred destination for stability, economy, and sustainable quality of life",
+    "mission": "We work to provide integrated services characterized by proactivity, flexibility, and innovation in matters of nationality, residency, and entry points to achieve happiness and quality of life",
+    "values": [
+      "Happiness and Positivity",
+      "Team Spirit",
+      "Professionalism",
+      "Institutional Belonging",
+      "Innovation",
+      "Empathy",
+      "Proactivity",
+      "Social Responsibility"
+    ]
+  },
+  "pillars": [
+    {
+      "id": 87,
+      "name": "Stakeholder Happiness",
+      "challenges": [
+        {
+          "id": 17,
+          "name": "Demographic composition and the impact of new resident patterns",
+          "description": "التركيبة السكانية وأثر الأنماط الجديدة من المقيمين"
+        }
+      ],
+      "goals": [
+        {
+          "id": 49,
+          "pillarId": 87,
+          "name": "Enhancing Stakeholders Quality of Life",
+          "description": "تعزيز جودة حياة المعنيين",
+          "swotItems": [
+            {
+              "category": 1,
+              "categoryName": "Strength",
+              "items": [
+                {
+                  "id": 19,
+                  "code": "S1",
+                  "category": 1,
+                  "text": "الإدارة العامة عنصر مجتمعي أساسي تتبنى وتشارك بنشاط في الفعاليات المجتمعية"
+                }
+              ]
+            }
+          ],
+          "pstleItems": [
+            {
+              "category": 3,
+              "categoryName": "Social",
+              "items": [
+                {
+                  "id": 20,
+                  "code": "PS1",
+                  "category": 3,
+                  "text": "aving Strong Relationships with a Wide Network of Local Partners"
+                }
+              ]
+            }
+          ],
+          "stakeholderItems": [
+            {
+              "id": 55,
+              "name": "Customers",
+              "needs": [
+                {
+                  "needId": 16,
+                  "needText": "Personal Care and Attention"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 88,
+      "name": "Digital Processes",
+      "challenges": [
+        {
+          "id": 18,
+          "name": "Suspension of offender apprehension operations due to surrounding circumstances",
+          "description": "توقف عمليات ضبط المخالفين نتيجة الظروف المحيطة"
+        }
+      ],
+      "goals": [
+        {
+          "id": 50,
+          "pillarId": 88,
+          "name": "Enhancing Community Safety and Security",
+          "description": "تعزيز الامن والامان المجتمعي",
+          "swotItems": [
+            {
+              "category": 1,
+              "categoryName": "Strength",
+              "items": [
+                {
+                  "id": 20,
+                  "code": "S2",
+                  "category": 1,
+                  "text": " رؤية مشتركة وواضحة حددتها القيادة العليا"
+                }
+              ]
+            }
+          ],
+          "pstleItems": [
+            {
+              "category": 1,
+              "categoryName": "Political",
+              "items": [
+                {
+                  "id": 21,
+                  "code": "P1",
+                  "category": 1,
+                  "text": "Government Orientation Toward Implementing Sustainability Concepts"
+                }
+              ]
+            }
+          ],
+          "stakeholderItems": [
+            {
+              "id": 55,
+              "name": "Customers",
+              "needs": [
+                {
+                  "needId": 17,
+                  "needText": "Ease of Interaction and Speed of Response"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": 51,
+          "pillarId": 88,
+          "name": "Developing Integrated, Proactive, and Innovative Services that Enhance Competitiveness",
+          "description": "تطوير خدمات متكاملة استباقية مبتكرة تعزز التنافسية",
+          "swotItems": [
+            {
+              "category": 1,
+              "categoryName": "Strength",
+              "items": [
+                {
+                  "id": 21,
+                  "code": "S3",
+                  "category": 1,
+                  "text": "رسالة عليا ومنظومة قيم مشتركة حديثة حددتها القيادة العليا"
+                }
+              ]
+            }
+          ],
+          "pstleItems": [
+            {
+              "category": 5,
+              "categoryName": "Legal",
+              "items": [
+                {
+                  "id": 22,
+                  "code": "PL1",
+                  "category": 5,
+                  "text": "International Agreements on Visa Exemptions for Certain Countries"
+                }
+              ]
+            }
+          ],
+          "stakeholderItems": [
+            {
+              "id": 55,
+              "name": "Customers",
+              "needs": [
+                {
+                  "needId": 18,
+                  "needText": "Adequacy of Service Delivery Facilities"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": 52,
+          "pillarId": 88,
+          "name": "Enhancing Institutional Agility",
+          "description": "تعزيز المرونة المؤسسية",
+          "swotItems": [],
+          "pstleItems": [
+            {
+              "category": 2,
+              "categoryName": "Economic",
+              "items": [
+                {
+                  "id": 23,
+                  "code": "E1",
+                  "category": 2,
+                  "text": "Economic Instability Leading to Increased Rates of Company Violations"
+                }
+              ]
+            }
+          ],
+          "stakeholderItems": [
+            {
+              "id": 55,
+              "name": "Customers",
+              "needs": [
+                {
+                  "needId": 19,
+                  "needText": "Communication and Feedback"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": 53,
+          "pillarId": 88,
+          "name": "Enhancing Institutional Governance",
+          "description": "تعزيز الحوكمة المؤسسية",
+          "swotItems": [
+            {
+              "category": 1,
+              "categoryName": "Strength",
+              "items": [
+                {
+                  "id": 19,
+                  "code": "S1",
+                  "category": 1,
+                  "text": "الإدارة العامة عنصر مجتمعي أساسي تتبنى وتشارك بنشاط في الفعاليات المجتمعية"
+                }
+              ]
+            }
+          ],
+          "pstleItems": [
+            {
+              "category": 2,
+              "categoryName": "Economic",
+              "items": [
+                {
+                  "id": 23,
+                  "code": "E1",
+                  "category": 2,
+                  "text": "Economic Instability Leading to Increased Rates of Company Violations"
+                }
+              ]
+            }
+          ],
+          "stakeholderItems": [
+            {
+              "id": 55,
+              "name": "Customers",
+              "needs": [
+                {
+                  "needId": 16,
+                  "needText": "Personal Care and Attention"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 89,
+      "name": "Institutional Capabilities",
+      "challenges": [
+        {
+          "id": 22,
+          "name": "Differences and inconsistencies between emirate-level and federal systems and laws due to differing priorities",
+          "description": "اختلاف وتباين الأنظمة والقوانين المطبقة بالإمارة مع الأنظمة والقوانين الاتحادية نتيجة اختلاف أولويات الإمارة"
+        },
+        {
+          "id": 21,
+          "name": "Increase in the number of violators",
+          "description": "ازدياد أعداد المخالفين"
+        }
+      ],
+      "goals": [
+        {
+          "id": 54,
+          "pillarId": 89,
+          "name": "Achieving Employee Well-being and Improving Their Quality of Life",
+          "description": "تحقيق الرفاهية وتحسين جودة الحياة الموظفين",
+          "swotItems": [
+            {
+              "category": 2,
+              "categoryName": "Weakness",
+              "items": [
+                {
+                  "id": 22,
+                  "code": "W1",
+                  "category": 2,
+                  "text": "نظام قياس وقت تنفيذ العملية وقياس رحلة المتعامل"
+                }
+              ]
+            }
+          ],
+          "pstleItems": [
+            {
+              "category": 1,
+              "categoryName": "Political",
+              "items": [
+                {
+                  "id": 21,
+                  "code": "P1",
+                  "category": 1,
+                  "text": "Government Orientation Toward Implementing Sustainability Concepts"
+                }
+              ]
+            }
+          ],
+          "stakeholderItems": [
+            {
+              "id": 55,
+              "name": "Customers",
+              "needs": [
+                {
+                  "needId": 17,
+                  "needText": "Ease of Interaction and Speed of Response"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": 55,
+          "pillarId": 89,
+          "name": "Developing Secure, Innovative, and Seamless Digital Solutions",
+          "description": "تطوير حلول رقمية آمنة مبتكرة سلسة",
+          "swotItems": [
+            {
+              "category": 1,
+              "categoryName": "Strength",
+              "items": [
+                {
+                  "id": 20,
+                  "code": "S2",
+                  "category": 1,
+                  "text": " رؤية مشتركة وواضحة حددتها القيادة العليا"
+                }
+              ]
+            }
+          ],
+          "pstleItems": [
+            {
+              "category": 1,
+              "categoryName": "Political",
+              "items": [
+                {
+                  "id": 21,
+                  "code": "P1",
+                  "category": 1,
+                  "text": "Government Orientation Toward Implementing Sustainability Concepts"
+                }
+              ]
+            }
+          ],
+          "stakeholderItems": [
+            {
+              "id": 55,
+              "name": "Customers",
+              "needs": [
+                {
+                  "needId": 16,
+                  "needText": "Personal Care and Attention"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 90,
+      "name": "Financial Performance",
+      "challenges": [],
+      "goals": [
+        {
+          "id": 56,
+          "pillarId": 90,
+          "name": "Improving the Efficiency of Financial Resource Utilization and Ensuring Its Sustainability",
+          "description": "رفع كفاءة استغلال الموارد المالية وضمان استدامتها",
+          "swotItems": [
+            {
+              "category": 2,
+              "categoryName": "Weakness",
+              "items": [
+                {
+                  "id": 24,
+                  "code": "W3",
+                  "category": 2,
+                  "text": "عدم تنوع  في قنوات تقديم الخدمة "
+                }
+              ]
+            }
+          ],
+          "pstleItems": [
+            {
+              "category": 1,
+              "categoryName": "Political",
+              "items": [
+                {
+                  "id": 21,
+                  "code": "P1",
+                  "category": 1,
+                  "text": "Government Orientation Toward Implementing Sustainability Concepts"
+                }
+              ]
+            }
+          ],
+          "stakeholderItems": [
+            {
+              "id": 55,
+              "name": "Customers",
+              "needs": [
+                {
+                  "needId": 16,
+                  "needText": "Personal Care and Attention"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
