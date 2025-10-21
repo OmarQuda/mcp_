@@ -37,7 +37,7 @@ class MCPClient:
         server_params = StdioServerParameters(
             command=command,
             args=[server_script_path],
-            env=None
+            env=os.environ.copy()
         )
 
         stdio_transport = await self.exit_stack.enter_async_context(stdio_client(server_params))
