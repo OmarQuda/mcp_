@@ -34,8 +34,14 @@ class MCPClient:
             raise ValueError("Server script must be a .py or .js file")
 
         if is_python:
-            command = "uv"
-            args = ["run", "python", server_script_path]
+            # Try uv first, fallback to python if uv is not available
+            import shutil
+            if shutil.which("uv"):
+                command = "uv"
+                args = ["run", "python", server_script_path]
+            else:
+                command = "python"
+                args = [server_script_path]
         else:
             command = "node"
             args = [server_script_path]
