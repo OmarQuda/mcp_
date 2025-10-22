@@ -290,9 +290,39 @@
             const chatContainer = document.getElementById('chatContainer');
             const messageDiv = document.createElement('div');
             messageDiv.className = `message ${type}-message`;
-            messageDiv.textContent = content;
+            
+            // Format the content for better display
+            if (type === 'assistant') {
+                messageDiv.innerHTML = formatAssistantMessage(content);
+            } else {
+                messageDiv.textContent = content;
+            }
+            
             chatContainer.appendChild(messageDiv);
             chatContainer.scrollTop = chatContainer.scrollHeight;
+        }
+
+        function formatAssistantMessage(content) {
+            // Convert plain text to formatted HTML
+            let formatted = content
+                // Convert **text** to <strong>text</strong>
+                .replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>')
+                // Convert *text* to <em>text</em>
+                .replace(/\*(.*?)\*/g, '<em>$1</em>')
+                // Convert - bullet points to proper list items
+                .replace(/^- (.*$)/gm, '• $1')
+                // Add line breaks for better spacing
+                .replace(/\n/g, '<br>')
+                // Add extra spacing after section headers (lines ending with :)
+                .replace(/([^:]*:)<br>/g, '<br><strong>$1</strong><br>')
+                // Add spacing around horizontal separators
+                .replace(/^-{10,}$/gm, '<hr style="border: 1px solid var(--border); margin: 15px 0;">')
+                // Add spacing around equal separators  
+                .replace(/^={10,}$/gm, '<hr style="border: 2px solid var(--primary); margin: 20px 0;">')
+                // Improve bullet point formatting
+                .replace(/•\s*/g, '<span style="color: var(--primary); font-weight: bold;">•</span> ');
+            
+            return formatted;
         }
 
         function showLoading() {

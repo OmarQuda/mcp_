@@ -22,86 +22,86 @@ except Exception as e:
     log.error(f"Failed to initialize ExternalAPIService: {e}")
     svc = None
 
-@mcp.tool()
-async def get_institute_about() -> str:
-    """Return the Arabic 'about institute' text (first non-deleted record)."""
-    if not svc:
-        return "Error: API service not initialized. Check environment variables."
-    
-    try:
-        about = await svc.get_institute_data()
-        if not about:
-            return "No institute about text found."
-        return about
-    except Exception as e:
-        log.error(f"Error fetching institute data: {e}")
-        return f"Error fetching institute data: {str(e)}"
+# DISABLED: @mcp.tool()
+# async def get_institute_about() -> str:
+#     """Return the Arabic 'about institute' text (first non-deleted record)."""
+#     if not svc:
+#         return "Error: API service not initialized. Check environment variables."
+#     
+#     try:
+#         about = await svc.get_institute_data()
+#         if not about:
+#             return "No institute about text found."
+#         return about
+#     except Exception as e:
+#         log.error(f"Error fetching institute data: {e}")
+#         return f"Error fetching institute data: {str(e)}"
 
-@mcp.tool()
-async def list_strategic_plans(
-    status_id: Optional[int] = None,
-    type_id: Optional[int] = None,
-    department_id: Optional[int] = None,
-    top: int = 10
-) -> str:
-    """List strategic plans with important fields.
+# DISABLED: @mcp.tool()
+# async def list_strategic_plans(
+#     status_id: Optional[int] = None,
+#     type_id: Optional[int] = None,
+#     department_id: Optional[int] = None,
+#     top: int = 10
+# ) -> str:
+#     """List strategic plans with important fields.
 
-    Args:
-        status_id: Filter by strategicPlanStatusId (e.g., 3=Approved, 4=Rejected, 1=New Request).
-        type_id: Filter by spM_StrategicPlanTypesId (e.g., 1=General, 2=Specific).
-        department_id: Filter by departmentId.
-        top: Max number of rows to return (sorted by fromYear desc).
-    """
-    if not svc:
-        return "Error: API service not initialized. Check environment variables."
-    
-    try:
-        plans: List[Dict[str, Any]] = await svc.get_strategic_plans()
-        if not plans:
-            return "No strategic plans returned from API."
+#     Args:
+#         status_id: Filter by strategicPlanStatusId (e.g., 3=Approved, 4=Rejected, 1=New Request).
+#         type_id: Filter by spM_StrategicPlanTypesId (e.g., 1=General, 2=Specific).
+#         department_id: Filter by departmentId.
+#         top: Max number of rows to return (sorted by fromYear desc).
+#     """
+#     if not svc:
+#         return "Error: API service not initialized. Check environment variables."
+#     
+#     try:
+#         plans: List[Dict[str, Any]] = await svc.get_strategic_plans()
+#         if not plans:
+#             return "No strategic plans returned from API."
 
-        def keep(p: Dict[str, Any]) -> bool:
-            if status_id is not None and p.get("statusId") != status_id:
-                return False
-            if type_id is not None and p.get("typeId") != type_id:
-                return False
-            if department_id is not None and p.get("departmentId") != department_id:
-                return False
-            return True
+#         def keep(p: Dict[str, Any]) -> bool:
+#             if status_id is not None and p.get("statusId") != status_id:
+#                 return False
+#             if type_id is not None and p.get("typeId") != type_id:
+#                 return False
+#             if department_id is not None and p.get("departmentId") != department_id:
+#                 return False
+#             return True
 
-        filtered = [p for p in plans if keep(p)][:max(top, 0) or 10]
-        if not filtered:
-            return "No strategic plans matched the given filters."
+#         filtered = [p for p in plans if keep(p)][:max(top, 0) or 10]
+#         if not filtered:
+#             return "No strategic plans matched the given filters."
 
-        # Compact, readable block per plan
-        lines = []
-        for p in filtered:
-            # Format dates nicely
-            from_year = p.get('fromYear', '')[:10] if p.get('fromYear') else 'N/A'
-            to_year = p.get('toYear', '')[:10] if p.get('toYear') else 'N/A'
-            
-            # Handle null department names
-            dept_name = p.get('departmentNameEn') or p.get('departmentNameAr') or 'No Department'
-            
-            block = (
-                f"ID: {p.get('id')}\n"
-                f"Name (AR): {p.get('nameAr') or 'N/A'}\n"
-                f"Name (EN): {p.get('nameEn') or 'N/A'}\n"
-                f"Period: {from_year} to {to_year}\n"
-                f"Status: {p.get('statusEn')} ({p.get('statusAr')}) [ID: {p.get('statusId')}]\n"
-                f"Type: {p.get('typeEn')} ({p.get('typeAr')}) [ID: {p.get('typeId')}]\n"
-                f"Department: {dept_name} [ID: {p.get('departmentId')}]\n"
-                f"Entity: {p.get('entityNameEn')} [ID: {p.get('entityId')}]\n"
-                f"Description: {p.get('description') or 'No description'}"
-            ).strip()
-            lines.append(block)
+#         # Compact, readable block per plan
+#         lines = []
+#         for p in filtered:
+#             # Format dates nicely
+#             from_year = p.get('fromYear', '')[:10] if p.get('fromYear') else 'N/A'
+#             to_year = p.get('toYear', '')[:10] if p.get('toYear') else 'N/A'
+#             
+#             # Handle null department names
+#             dept_name = p.get('departmentNameEn') or p.get('departmentNameAr') or 'No Department'
+#             
+#             block = (
+#                 f"ID: {p.get('id')}\n"
+#                 f"Name (AR): {p.get('nameAr') or 'N/A'}\n"
+#                 f"Name (EN): {p.get('nameEn') or 'N/A'}\n"
+#                 f"Period: {from_year} to {to_year}\n"
+#                 f"Status: {p.get('statusEn')} ({p.get('statusAr')}) [ID: {p.get('statusId')}]\n"
+#                 f"Type: {p.get('typeEn')} ({p.get('typeAr')}) [ID: {p.get('typeId')}]\n"
+#                 f"Department: {dept_name} [ID: {p.get('departmentId')}]\n"
+#                 f"Entity: {p.get('entityNameEn')} [ID: {p.get('entityId')}]\n"
+#                 f"Description: {p.get('description') or 'No description'}"
+#             ).strip()
+#             lines.append(block)
 
-        result = f"Found {len(filtered)} strategic plan(s):\n\n" + "\n\n" + "="*50 + "\n\n".join(lines)
-        return result
-        
-    except Exception as e:
-        log.error(f"Error fetching strategic plans: {e}")
-        return f"Error fetching strategic plans: {str(e)}"
+#         result = f"Found {len(filtered)} strategic plan(s):\n\n" + "\n\n" + "="*50 + "\n\n".join(lines)
+#         return result
+#         
+#     except Exception as e:
+#         log.error(f"Error fetching strategic plans: {e}")
+#         return f"Error fetching strategic plans: {str(e)}"
 
 @mcp.tool()
 async def get_strategic_map() -> str:

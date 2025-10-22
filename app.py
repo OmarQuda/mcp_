@@ -14,6 +14,7 @@ from fastapi.staticfiles import StaticFiles
 from fastapi.responses import FileResponse
 from pydantic import BaseModel
 from dotenv import load_dotenv
+import re
 
 # Add paths to modules
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), 'mcp-client'))
@@ -80,11 +81,61 @@ class QueryResponse(BaseModel):
     error: Optional[str] = None
 
 
+def format_response_text(text: str) -> str:
+    """
+    Format the response text for better readability
+    
+    This function improves the formatting of responses from the MCP server:
+    - Makes **text** bold (markdown-style)
+    - Improves bullet points and lists
+    - Adds better spacing and structure
+    - Formats section headers
+    """
+    if not text or not isinstance(text, str):
+        return text
+    
+    # Clean up the text first
+    formatted = text.strip()
+    
+    # Convert markdown-style formatting
+    # **text** for bold (keep as is for frontend processing)
+    # *text* for italic (keep as is for frontend processing)
+    
+    # Improve bullet points - standardize to dash format
+    formatted = re.sub(r'^[•·▪▫‣⁃]\s*', '- ', formatted, flags=re.MULTILINE)
+    
+    # Add spacing around section separators
+    formatted = re.sub(r'^(-{10,})$', r'\n\1\n', formatted, flags=re.MULTILINE)
+    formatted = re.sub(r'^(={10,})$', r'\n\1\n', formatted, flags=re.MULTILINE)
+    
+    # Improve section headers (lines ending with colon)
+    formatted = re.sub(r'^([^:\n]+:)\s*$', r'\n\1\n', formatted, flags=re.MULTILINE)
+    
+    # Add spacing between major sections (double line breaks)
+    formatted = re.sub(r'\n{3,}', '\n\n', formatted)
+    
+    # Clean up extra whitespace at start/end
+    formatted = formatted.strip()
+    
+    # Add structured formatting for stakeholder lists
+    if 'stakeholder' in formatted.lower():
+        # Format stakeholder entries better
+        formatted = re.sub(
+            r'- \*\*(.*?)\*\* – (.*?)(?=\n- \*\*|\n\n|$)', 
+            r'- **\1** – \2\n', 
+            formatted, 
+            flags=re.DOTALL
+        )
+    
+    return formatted
+
+
 @app.get("/")
 async def root():
     """Serve the web interface"""
     static_dir = os.path.join(os.path.dirname(__file__), 'static')
     index_file = os.path.join(static_dir, 'index.html')
+    
     
     if os.path.exists(index_file):
         return FileResponse(index_file)
@@ -121,7 +172,9 @@ async def process_query(request: QueryRequest):
     
     try:
         response = await mcp_client.process_query(request.query)
-        return QueryResponse(response=response)
+        # Format the response for better readability
+        formatted_response = format_response_text(response)
+        return QueryResponse(response=formatted_response)
     except Exception as e:
         return QueryResponse(
             response="",

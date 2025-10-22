@@ -33,10 +33,16 @@ class MCPClient:
         if not (is_python or is_js):
             raise ValueError("Server script must be a .py or .js file")
 
-        command = "python" if is_python else "node"
+        if is_python:
+            command = "uv"
+            args = ["run", "python", server_script_path]
+        else:
+            command = "node"
+            args = [server_script_path]
+        
         server_params = StdioServerParameters(
             command=command,
-            args=[server_script_path],
+            args=args,
             env=os.environ.copy()
         )
 
